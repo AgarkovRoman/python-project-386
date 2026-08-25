@@ -10,7 +10,9 @@
 
 ## Стек
 
-- Разное
+- API-контракт: TypeSpec → OpenAPI 3
+- Frontend: TypeScript + Vite + Mantine ([`frontend/`](frontend))
+- Backend: Python + FastAPI + Pydantic + SQLAlchemy + Alembic (SQLite) ([`backend/`](backend))
 
 ## API-контракт (Design First)
 
@@ -43,8 +45,6 @@ npx tsp compile .
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
-
 ```bash
 git clone https://github.com/AgarkovRoman/python-project-386.git
 cd python-project-386
@@ -52,7 +52,24 @@ cd python-project-386
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+Backend (FastAPI + SQLite):
+
+```bash
+cd backend
+uv sync
+uv run alembic upgrade head
+uv run uvicorn app.main:app --reload --port 8000
+```
+
+Frontend (Vite + Mantine), в отдельном терминале:
+
+```bash
+cd frontend
+npm install
+VITE_API_URL=http://localhost:8000 npm run dev
+```
+
+Подробности — в README каждой директории ([`backend/README.md`](backend/README.md), [`frontend/README.md`](frontend/README.md)).
 
 ---
 
