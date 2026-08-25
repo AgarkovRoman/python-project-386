@@ -1,0 +1,17 @@
+.git
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.venv
+**/.pytest_cache
+
+backend/calendar.db
+backend/*.db
+
+frontend/dist
+frontend/.env
+
+e2e
+tsp-output
+.idea
+.husky/_

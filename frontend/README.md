@@ -19,8 +19,11 @@ npm run dev:full   # поднимет Prism (порт 4010) и Vite (порт 51
 
 Либо раздельно: `npm run mock` и `npm run dev` в двух терминалах.
 
-Адрес API берётся из `VITE_API_URL` (см. `.env.example`), по умолчанию —
-`http://localhost:4010`.
+API-клиент (`src/api/client.ts`) сам добавляет префикс `/api` к путям контракта —
+`VITE_API_URL` задаёт только origin: по умолчанию `http://localhost:4010` (Prism).
+В продакшен-образе (см. корневой `Dockerfile`) фронтенд собирается с
+`VITE_API_URL=""` — запросы идут на тот же origin, что и страница, потому что
+бэкенд там же отдаёт и API, и статику.
 
 ## Страницы
 

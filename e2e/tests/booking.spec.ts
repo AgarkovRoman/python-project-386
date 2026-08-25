@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const BACKEND_URL = 'http://localhost:8000';
+const BACKEND_URL = 'http://localhost:8000/api';
 
 test('гость бронирует слот, а владелец видит запись в предстоящих встречах', async ({ page }) => {
   const title = `Созвон ${Date.now()}`;

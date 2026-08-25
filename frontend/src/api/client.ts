@@ -45,25 +45,25 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  listEventTypes: () => request<EventType[]>('/event-types'),
+  listEventTypes: () => request<EventType[]>('/api/event-types'),
 
-  getEventType: (id: string) => request<EventType>(`/event-types/${id}`),
+  getEventType: (id: string) => request<EventType>(`/api/event-types/${id}`),
 
   createEventType: (body: EventTypeCreate) =>
-    request<EventType>('/event-types', {
+    request<EventType>('/api/event-types', {
       method: 'POST',
       body: JSON.stringify(body),
     }),
 
   listSlots: (eventTypeId: string, date?: string) =>
     request<Slot[]>(
-      `/event-types/${eventTypeId}/slots${date ? `?date=${date}` : ''}`,
+      `/api/event-types/${eventTypeId}/slots${date ? `?date=${date}` : ''}`,
     ),
 
-  listBookings: () => request<Booking[]>('/bookings'),
+  listBookings: () => request<Booking[]>('/api/bookings'),
 
   createBooking: (body: BookingCreate) =>
-    request<Booking>('/bookings', {
+    request<Booking>('/api/bookings', {
       method: 'POST',
       body: JSON.stringify(body),
     }),

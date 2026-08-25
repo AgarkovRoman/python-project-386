@@ -1,6 +1,6 @@
 def create_event_type(client, duration=30):
     resp = client.post(
-        "/event-types",
+        "/api/event-types",
         json={"title": "Звонок", "description": "", "durationMinutes": duration},
     )
     assert resp.status_code == 201
@@ -9,7 +9,7 @@ def create_event_type(client, duration=30):
 
 def book(client, event_type_id, start, guest="Гость"):
     return client.post(
-        "/bookings",
+        "/api/bookings",
         json={
             "eventTypeId": event_type_id,
             "start": start,
@@ -21,7 +21,7 @@ def book(client, event_type_id, start, guest="Гость"):
 
 def test_double_booking_same_slot_returns_409(client):
     event_type = create_event_type(client)
-    slot = client.get(f"/event-types/{event_type['id']}/slots").json()[0]
+    slot = client.get(f"/api/event-types/{event_type['id']}/slots").json()[0]
 
     assert book(client, event_type["id"], slot["start"]).status_code == 201
 
@@ -32,11 +32,11 @@ def test_double_booking_same_slot_returns_409(client):
 
 def test_booked_slot_disappears_from_available_slots(client):
     event_type = create_event_type(client)
-    slot = client.get(f"/event-types/{event_type['id']}/slots").json()[0]
+    slot = client.get(f"/api/event-types/{event_type['id']}/slots").json()[0]
 
     book(client, event_type["id"], slot["start"])
 
-    slots_after = client.get(f"/event-types/{event_type['id']}/slots").json()
+    slots_after = client.get(f"/api/event-types/{event_type['id']}/slots").json()
     assert slot["start"] not in [s["start"] for s in slots_after]
 
 
@@ -44,7 +44,7 @@ def test_different_event_types_cannot_double_book_same_time(client):
     event_type_a = create_event_type(client, duration=30)
     event_type_b = create_event_type(client, duration=60)
 
-    slot = client.get(f"/event-types/{event_type_a['id']}/slots").json()[0]
+    slot = client.get(f"/api/event-types/{event_type_a['id']}/slots").json()[0]
 
     assert book(client, event_type_a["id"], slot["start"]).status_code == 201
     conflict = book(client, event_type_b["id"], slot["start"])
