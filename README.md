@@ -13,6 +13,7 @@
 - API-контракт: TypeSpec → OpenAPI 3
 - Frontend: TypeScript + Vite + Mantine ([`frontend/`](frontend))
 - Backend: Python + FastAPI + Pydantic + SQLAlchemy + Alembic (SQLite) ([`backend/`](backend))
+- Интеграционные тесты: Playwright ([`e2e/`](e2e))
 
 ## API-контракт (Design First)
 
@@ -70,6 +71,17 @@ VITE_API_URL=http://localhost:8000 npm run dev
 ```
 
 Подробности — в README каждой директории ([`backend/README.md`](backend/README.md), [`frontend/README.md`](frontend/README.md)).
+
+Интеграционный (e2e) прогон основного сценария бронирования — в [`e2e/README.md`](e2e/README.md).
+
+## CI и релизы
+
+- `.github/workflows/e2e.yml` — на каждый push/PR поднимает backend и frontend и
+  прогоняет Playwright-тесты.
+- `.github/workflows/release-please.yml` — после мёрджа в `main` анализирует историю
+  коммитов и поддерживает release-PR с changelog и версией по [SemVer](https://semver.org/).
+- Коммиты — по [Conventional Commits](https://www.conventionalcommits.org/ru/), см.
+  [CONTRIBUTING.md](CONTRIBUTING.md) (это относится и к коммитам от ИИ-агента).
 
 ---
 
